@@ -1,0 +1,20 @@
+name: C 自動測試
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 編譯主程式
+        run: make grade_app
+
+      - name: 執行範例輸入
+        run: make run
+
+      - name: 自動測試(看 PASS / FAIL)
+        run: make test
