@@ -8,15 +8,23 @@
 /* ===== Level 1:運算 + 迴圈 ===== */
 int sum_scores(int a[], int n)
 {
-    /* TODO: 用 for 迴圈把 a[0] ~ a[n-1] 加總 */
-    return 0;
+    int i;
+    int sum = 0;
+
+    for (i = 0; i < n; i++) {
+        sum += a[i];
+    }
+
+    return sum;
 }
 
 double average(int sum, int n)
 {
-    /* TODO: n 為 0 時回傳 0.0;否則回傳平均
-     * 想一想:sum / n 和 (double)sum / n 有什麼不同? */
-    return 0.0;
+    if (n == 0) {
+        return 0.0;
+    }
+
+    return (double)sum / n;
 }
 
 /* ===== Level 2:分支 ===== */
@@ -87,5 +95,13 @@ void swap(int *x, int *y)
 /* ===== Level 5:泡沫排序 ===== */
 void bubble_sort(int a[], int n)
 {
-    /* TODO: 兩層迴圈,相鄰兩數比較,前面比較大就呼叫 swap(&a[j], &a[j+1]) */
+    int i, j;
+
+    for (i = 0; i < n - 1; i++) {
+        for (j = 0; j < n - 1 - i; j++) {
+            if (a[j] > a[j + 1]) {
+                swap(&a[j], &a[j + 1]);
+            }
+        }
+    }
 }
