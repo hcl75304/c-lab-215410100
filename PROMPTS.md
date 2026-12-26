@@ -76,6 +76,24 @@
 - **關卡**：第 15 週加分題 B1 `curve`
 - **我的 Prompt（需求摘要）**：
   請完成 `int curve(int score)`，依照 `sqrt(score) * 10` 調整分數，並在 `grade.h` 加入函式宣告。
+- **完整 Prompt 原文 1**：
+
+  > 請依照老師第 15 週上機實作加分題 B1，完成 `int curve(int score)` 函式，調分公式為 sqrt(score) × 10。
+  >
+  > 使用 math.h 及 C 語言基本型別轉換，並在 grade.h 加入函式宣告。
+  >
+  > 請測試 0、25、64、81、100 分，並執行 make test 和 make grade_app，確認原有 18 項測試仍全部通過。
+  >
+  > 請勿修改既有 L1～L5 函式、main.c、Makefile 或老師的測試檔案。若有編譯問題，先說明原因。暫時不要 Commit 或 Push。
+- **完整 Prompt 原文 2**：
+
+  > 為避免影響原有 Render 部署，請將 B1 加分題獨立放入 bonus/bonus.c 及 bonus/bonus.h，並建立 bonus/test_bonus.c 測試程式。
+  >
+  > 將 grade.c 和 grade.h 恢復至新增 B1 前的狀態，不得影響原有 L1～L5 功能。
+  >
+  > 使用 -lm 獨立編譯加分題並執行測試，重新執行 make test 及 make -B grade_app，確認原有 18 項測試全部通過且主程式編譯成功。
+  >
+  > 更新 PROMPTS.md，如實記錄連結問題及解決方式，保留原始 Prompt。不要修改 Makefile、Dockerfile、main.c 或原本的測試檔案，也暫時不要 Commit 或 Push。
 - **AI 給的程式有沒有直接能用？**：初次將函式加入 `grade.c` 後，`make grade_app` 因缺少 `-lm` 而連結失敗。將加分題獨立到 `bonus/` 後，以 `-lm` 編譯加分測試，原有主程式也可不依賴數學函式庫正常編譯。
 - **我修改了什麼？**：將函式宣告及實作分別移到 `bonus/bonus.h` 與 `bonus/bonus.c`，另建 `bonus/test_bonus.c`。`curve` 將輸入轉成 `double` 計算平方根，再將結果轉成 `int` 回傳。
 - **我用自己的話解釋這段程式**：
