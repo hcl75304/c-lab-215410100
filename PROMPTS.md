@@ -119,6 +119,32 @@
   - `make test`：原有 18/18 通過。
   - `make -B grade_app`：編譯成功。
 
+## 紀錄 8
+
+- **關卡**：第 15 週加分題 B7 `bubble_sort_early`
+- **完整 Prompt 原文**：
+
+  > 請依照老師第 15 週上機實作加分題 B7，在 bonus/bonus.c 新增 void bubble_sort_early(int a[], int n, int *swaps, int *rounds)，並在 bonus/bonus.h 加入函式宣告。
+  >
+  > 使用雙層 for 迴圈、旗標變數及 break。每輪開始時重設交換旗標，若整輪沒有交換，即提前結束排序。使用指標回傳交換次數及實際執行輪數。
+  >
+  > 保留 B5 原本的函式及行為，使用相同的初始陣列比較 B5 與 B7 的排序結果、交換次數與輪數。B5 未提前結束的輪數可依原本外層迴圈計算，並清楚標明。
+  >
+  > 至少測試已排序、反序及一般陣列，保留先前 B1、B5 測試。
+  >
+  > 執行所有加分題測試、make test 及 make -B grade_app，將完整 Prompt 原文、測試結果及效率比較寫入 PROMPTS.md 的紀錄 8。
+  >
+  > 不要修改原有主程式、Makefile、Dockerfile 或原始測試檔案，暫時不要 Commit 或 Push。
+- **我修改了什麼？**：在 `bonus/bonus.c` 新增使用交換旗標與 `break` 提前結束的泡沫排序，透過指標回傳交換次數與實際輪數；保留 B5 原函式，並新增相同初始陣列下的 B5/B7 排序結果、交換次數與輪數比較。B5 輪數依原外層迴圈計算為 `n - 1`，不代表 B5 有提前結束。
+- **實際測試結果**：
+  - 加分題測試以 `gcc -std=c99 -Wall -O2 -Ibonus -o /tmp/bonus_test bonus/bonus.c bonus/test_bonus.c -lm && /tmp/bonus_test` 執行：12/12 通過，包含 B1 5 項、B5 4 項及 B7 3 項測試。
+  - `make test`：原有 18/18 通過。
+  - `make -B grade_app`：編譯成功。
+- **效率比較**（B5 輪數為 `n - 1`，即 3 輪；B7 輪數為實際執行輪數）：
+  - 已排序 `{1,2,3,4}`：兩者均交換 0 次；B5 3 輪，B7 1 輪，B7 少 2 輪。
+  - 反序 `{4,3,2,1}`：兩者均交換 6 次；B5、B7 均 3 輪。
+  - 一般 `{2,1,3,4}`：兩者均交換 1 次；B5 3 輪，B7 2 輪，B7 少 1 輪。
+
 ## 反思題（全部完成後回答）
 
 ### 1. average() 裡如果寫 sum / n，average(7, 2) 會得到多少？為什麼？
