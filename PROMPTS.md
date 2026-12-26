@@ -99,6 +99,26 @@
 - **我用自己的話解釋這段程式**：
   `sqrt` 以浮點數計算輸入分數的平方根，再乘以 10。最後轉成 `int`，小數部分會依 C 語言的整數轉換規則捨去。
 
+## 紀錄 7
+
+- **關卡**：第 15 週加分題 B5 `bubble_sort_count`
+- **完整 Prompt 原文**：
+
+  > 請依照老師第 15 週上機實作加分題 B5，在 bonus/bonus.c 實作 void bubble_sort_count(int a[], int n, int *swaps)，並在 bonus/bonus.h 加入函式宣告。
+  >
+  > 使用雙層 for 迴圈進行由小到大的泡沫排序，將交換次數初始化為 0，每交換一次就透過指標累加一次。此題暫時不要加入提前結束機制。
+  >
+  > 在 bonus/test_bonus.c 新增已排序、反序、一般及重複元素陣列的測試，同時驗證排序結果及交換次數，保留 B1 的全部測試。
+  >
+  > 執行加分題測試、make test 及 make -B grade_app。將本次完整 Prompt 原文及實際測試結果寫入 PROMPTS.md 的紀錄 7。
+  >
+  > 不要修改原本的主程式、Makefile、Dockerfile 或原始測試檔案，暫時不要 Commit 或 Push。
+- **我修改了什麼？**：在 `bonus/bonus.c` 新增使用雙層迴圈排序並透過 `swaps` 指標計數的函式；在 `bonus/test_bonus.c` 保留 B1 測試，並加入已排序、反序、一般及重複元素的排序與交換數測試。沒有加入提前結束機制。
+- **實際測試結果**：
+  - `gcc -std=c99 -Wall -O2 -Ibonus -o /tmp/bonus_test bonus/bonus.c bonus/test_bonus.c -lm && /tmp/bonus_test`：9/9 通過。B1 為 5/5；B5 已排序 0 次、反序 6 次、一般 3 次、重複元素 4 次，排序結果及交換次數皆符合預期。
+  - `make test`：原有 18/18 通過。
+  - `make -B grade_app`：編譯成功。
+
 ## 反思題（全部完成後回答）
 
 ### 1. average() 裡如果寫 sum / n，average(7, 2) 會得到多少？為什麼？
